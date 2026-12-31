@@ -46,6 +46,7 @@ Install a specific skill only:
 npx skills add ./agent-skills --skill "crm-package-development"
 npx skills add ./agent-skills --skill "pest-testing"
 npx skills add ./agent-skills --skill "krayin-authorization"
+npx skills add ./agent-skills --skill "security-audit-skill"
 ```
 
 Install for a specific agent:
