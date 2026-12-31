@@ -23,6 +23,15 @@ Activates when: writing tests (unit or feature), adding assertions,
 debugging test failures, working with datasets or mocking, or when the user
 mentions test, spec, TDD, expects, assertion, coverage, or verifying behavior.
 
+### [krayin-authorization](skills/krayin-authorization/SKILL.md)
+
+Use for Krayin 2.2 role permissions, ACL route mappings and record access scopes.
+
+### [security-audit-skill](skills/security-audit-skill/SKILL.md)
+
+Use for security reviews across Krayin's backend and admin interface.
+Install both skills for audits that include authorization.
+
 ## Install
 
 Install all skills from this repo into your AI agent:
@@ -36,6 +45,7 @@ Install a specific skill only:
 ```bash
 npx skills add ./agent-skills --skill "crm-package-development"
 npx skills add ./agent-skills --skill "pest-testing"
+npx skills add ./agent-skills --skill "krayin-authorization"
 ```
 
 Install for a specific agent:
@@ -50,9 +60,13 @@ npx skills add ./agent-skills -a cursor
 ```text
 agent-skills/
 ├── skills/
-│   └── crm-package-development/
-│       └── SKILL.md
-│   └── pest-testing/
+│   ├── crm-package-development/
+│   │   └── SKILL.md
+│   ├── krayin-authorization/
+│   │   └── SKILL.md
+│   ├── pest-testing/
+│   │   └── SKILL.md
+│   └── security-audit-skill/
 │       └── SKILL.md
 └── AGENTS.md
 ```

@@ -51,6 +51,13 @@ relevant skill whenever you work in that domain.
   Activate when writing tests (unit or feature), adding assertions,
   debugging test failures, working with datasets or mocking, or when the user
   mentions test, spec, TDD, expects, assertion, coverage, or verifying behavior.
+- [krayin-authorization](skills/krayin-authorization/SKILL.md) — Activate when
+  reviewing Krayin 2.2 roles, ACL route mappings or record access scopes.
+- [security-audit-skill](skills/security-audit-skill/SKILL.md) — Activate when
+  reviewing or fixing role and ACL errors, cross-user or cross-group data
+  exposure, unauthorized writes, or stored XSS in Blade and Vue views.
+  Check both action permissions and record scope. For rendering issues,
+  trace stored values to the final DOM write, including tooltip updates.
 
 ## Krayin Architecture
 
