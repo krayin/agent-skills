@@ -611,6 +611,12 @@ Never assume all Krayin entities use the same ownership mechanism.
 
 ---
 
+## Import ownership and worker authority
+
+Import jobs have an initiating owner in `imports.actor_id`. On the reviewed 2.2 flow, individual and group users may access their own jobs. Sharing a CRM group does not grant access to a colleague's import. Global visibility includes other owners and legacy jobs with a null actor. Each action still requires its route permission. Apply the same ownership rule to job listings, lifecycle actions and both private download artifacts. Only a global user may operate on a legacy ownerless job under this rule.
+
+The job owner's access to import metadata and the initiating user's authority over CRM records are separate decisions. For user-initiated queued work, evaluate the user's active status, current action permission and applicable record scope when the worker handles or retries the job. For lead products and quote items, the authorized parent determines the parent key on creation and bounds membership on edits and removals. See `security-audit-skill` for regression fixtures and assertions.
+
 # 15. Two-Gate Authorization Example
 
 Example user:

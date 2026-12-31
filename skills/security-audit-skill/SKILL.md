@@ -63,6 +63,20 @@ For owned child rows such as lead products and quote items, verify membership in
 
 Use two parents with distinct line items. Verify a valid edit to the first parent's line. If an edit supplies a line belonging to the second parent, verify that its price, quantity and parent key remain unchanged. Check that a rejected request also preserves the first parent's legitimate lines during cleanup of omitted items.
 
+Test new, edited and removed lines independently for both leads and quotes. On a successful create, assert the new line belongs to the authorized parent even when the submitted fields include a different parent ID. On removal, assert exactly which line disappeared and verify the sibling lines on both parents.
+
+## Import job ownership and denied writes
+
+Follow the import access rules in `krayin-authorization`. With two users holding the same action permissions, exercise list, edit, replace, delete, validate, start, link, index, progress, source download and error-report download. Include own, other-owner and legacy ownerless fixtures. Use an individual user, a group user sharing the other owner's group and a global user. Assert the exact visible set, the permitted owner's file contents and the denial on each protected route.
+
+Before a denied write, capture relevant rows, owner IDs, child relationships and file bytes. Reload them afterward and compare; a path can still exist after its contents have changed. For an endpoint that normally dispatches work, use the project's queue fake and assert the denied request enqueues no job.
+
+## Queued and bulk operations
+
+For imports, exports and Google Contacts jobs, identify the initiating user, the required action and every record the worker will read or change. Exercise dispatch with valid access, then deactivate the user, revoke the action or reassign a record before handling the job. Run each change independently with local fixtures and a fake external service. Verify current authorization at execution and retry, including what was written, exported or sent. Keep an authorized success case.
+
+For a mixed-scope batch, establish whether the feature promises atomic rejection or permits partial success. Assert the documented outcome for permitted rows and verify excluded rows, files and relationships remain intact and absent from exported data.
+
 ## Import updates and deletes
 
 For each update, upsert or delete, follow the importer's actual matching rule from the CSV row to the existing record. For example, a lead can match by ID and a person by email. Verify that the importing user is authorized for each matched record using its stored owner before applying any owner supplied in the row. Check this at write time, including when a queued or retried batch resumes after validation, using the initiating user's current scope.
@@ -172,5 +186,7 @@ For a bundled backport report, give each claimed control its own evidence and st
 Record the status for each claim and release line: released fix, branch-only fix, gap present, or unverified. A local tag search only establishes which refs exist locally. If a revision is unavailable or a test was only inspected, say so. Distinguish local working-tree changes and advisory attribution from fixes verified in a published release.
 
 ## Report
+
+Close each finding against the exact affected route or worker, operation and output. Cite the current file and line, test name, command run, result and what the assertion proves. For stored text, use the final-output checks above for both initial and updated DOM or the serialized export file, as applicable. A passing unknown-line-ID test covers an existing-line update; keep the new-line parent assignment case open until its own assertion passes. Label source-only findings and skipped or blocked cases explicitly.
 
 When assessing an existing report, distinguish reporter evidence, reviewed source, executed regression results and unresolved claims. If a fix is requested, run the focused checks on the changed path and record the outcome or blocker. For each supported finding, give the affected role and action, expected rule, actual behavior, source file and line, data or state affected, impact, and a focused fix with a regression assertion. Explain severity using the access required and the scope of the effect. Distinguish source inspection from tests actually executed. End with reviewed paths, unresolved policy questions and coverage gaps. When the reviewed paths satisfy the rule, say which controls enforce it.
